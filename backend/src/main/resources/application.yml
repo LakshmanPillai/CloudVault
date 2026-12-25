@@ -1,0 +1,50 @@
+spring:
+  application.name: cloudvault
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari.maximum-pool-size: 6
+    hikari.minimum-idle: 0
+    hikari.idle-timeout: 60000
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate
+  servlet.multipart:
+    max-file-size: ${MAX_UPLOAD_BYTES:26214400}B
+    max-request-size: 110MB
+server:
+  port: ${PORT:${BACKEND_PORT:8086}}
+  error:
+    include-message: never
+    include-stacktrace: never
+  tomcat.max-swallow-size: 110MB
+springdoc:
+  api-docs.enabled: ${SHOW_DOCS:false}
+  swagger-ui.enabled: ${SHOW_DOCS:false}
+vault:
+  local: ${LOCAL_SETUP:false}
+  secure: ${SECURE_COOKIES:true}
+  origin: ${FRONTEND_ORIGIN}
+  secret: ${JWT_SECRET}
+  lifetime: ${JWT_SECONDS:900}
+  upload: ${MAX_UPLOAD_BYTES:26214400}
+  quota: ${USER_QUOTA_BYTES:104857600}
+  capacity: ${GLOBAL_QUOTA_BYTES:1073741824}
+  users: ${MAX_USERS:10}
+  items: ${MAX_ITEMS:1000}
+  provider: ${STORAGE_PROVIDER}
+  endpoint: ${STORAGE_ENDPOINT:}
+  publicEndpoint: ${STORAGE_PUBLIC_ENDPOINT:${STORAGE_ENDPOINT:}}
+  region: ${STORAGE_REGION}
+  bucket: ${STORAGE_BUCKET}
+  access: ${STORAGE_ACCESS_KEY:}
+  key: ${STORAGE_SECRET_KEY:}
+  pathStyle: ${STORAGE_PATH_STYLE:false}
+  presign: ${PRESIGN_SECONDS:60}
+---
+spring.config.activate.on-profile: prod
+logging.structured.format.console: ecs
+cleanup.delay-ms: 900000
+springdoc.api-docs.enabled: false
+springdoc.swagger-ui.enabled: false
